@@ -1,18 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Christofle : surcharge de hteiml, reconstruite le 13/10/2026 en partant du rendu
-     hteiml nu.
-
-     Principe : chaque page reprend le DOM de l'ÉLEC (mêmes id et mêmes classes que
-     elec.enc.sorbonne.fr/christofle), de sorte que la CSS historique (theme/christofle.css)
-     s'applique presque telle quelle. Aucun JavaScript dans le HTML : la note d'apparat
-     s'affiche au survol en CSS ; les tableaux filtrables ne portent que des marqueurs
-     tf-* (module tableau-filtrable.xsl, préfixe chr-) dont le comportement vit dans
-     christofle.customJs.js (collectionCustomJs).
-
-     Pages : introduction (trois parties, rendues par hteiml), édition des notes (sommaire des mois), mois,
-     note (minute), index des types d'actes, index des lieux et personnes.
-     2026-11-24 (relecture de Maxime) : accueil, folios (chr:folio), ordinaux (date-ordinal), enveloppe DoTS, liens
-     de téléchargement, vers les anciennes pages et l'ancien site retirés : hteiml ou le TEI s'en chargent. -->
+<!-- Christofle : surcharge de hteiml qui reprend le DOM de l'ÉLEC (mêmes id et classes), pour que theme/christofle.css s'applique ;
+     tableaux filtrables en marqueurs tf-* (préfixe chr-), comportement dans christofle.customJs.js. -->
 <xsl:transform version="3.0"
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   xmlns="http://www.w3.org/1999/xhtml"
@@ -28,13 +16,12 @@
   <!-- Tableaux triables et filtrables : module commun, copie à côté de cette feuille. -->
   <xsl:import href="tableau-filtrable.xsl"/>
 
-  <!-- 2026-10-14 : index des types d'actes en liste repliable (module commun, classes lr-*). -->
+  <!-- Index des types d'actes en liste repliable (module commun, classes lr-*). -->
   <xsl:import href="liste-repliable.xsl"/>
 
   <xsl:variable name="tf-prefixe" select="'chr'"/>
 
-  <!-- Pas d'indentation : dots-vue compile la sortie en gabarit Vue, qui retire les blancs
-       contenant un saut de ligne entre deux balises (« Adam de » devenait « Adamde »). -->
+  <!-- Pas d'indentation : dots-vue (gabarit Vue) retire les blancs qui contiennent un saut de ligne entre deux balises. -->
   <xsl:output indent="no"/>
 
   <!-- Unité qui porte tout l'index des lieux et personnes (servie entière). -->
@@ -65,19 +52,16 @@
 
   <!-- ==== 1. HISTORIQUE : surcharge reprise de la feuille de l'ÉLEC (rendu du texte de l'édition) ==== -->
 
-  <!-- ================================================================
-       Note (minute) — ÉLEC notes/note-NNN.html
-       ================================================================ -->
+  <!-- ==== Note (minute) — ÉLEC notes/note-NNN.html ==== -->
   <xsl:template match="tei:text[starts-with(@xml:id, 'minute-')]">
-    <!-- 2026-10-19 : barres de navigation de l'ÉLEC (mois, jours, minutes voisines) retirées : sommaire et flèches de dots-vue.
-         2026-11-23 : colonnes de l'ÉLEC retirées (fac-similé flottant à 28 %, texte réduit à 65 % du reste : 437 px sur 980) :
-         en-tête, texte sur toute la largeur (vignettes des folios : celles de dots-vue, en marge, depuis le manifeste IIIF), notes. -->
+    <!-- Minute : en-tête, texte sur toute la largeur (vignettes des folios en marge, depuis le manifeste IIIF), notes ;
+         la navigation passe par le sommaire et les flèches de dots-vue. -->
     <article class="christofle-minute">
-            <!-- 2026-10-19 : en-tête au modèle de hteiml (comme les actes des autres corpus) : n°, date, analyse -->
+            <!-- En-tête au modèle de hteiml (comme les actes des autres corpus) : n°, date, analyse -->
             <header class="front">
               <div class="docNum"><xsl:value-of select="tei:front/tei:docTitle/tei:titlePart[@type = 'number']"/></div>
               <span class="docDate">
-                <!-- 2026-11-24 : contenu de la date tel que dans le TEI (« 1<hi rend="sup">er</hi> », appel de note de la minute 55). -->
+                <!-- Contenu de la date tel que dans le TEI (« 1<hi rend="sup">er</hi> », appel de note de la minute 55). -->
                 <time datetime="{tei:front/tei:docDate/tei:date/@when}"><xsl:apply-templates select="tei:front/tei:docDate/tei:date/node()"/></time>
               </span>
               <div class="argument">
@@ -91,18 +75,14 @@
               </div>
             </header>
             <div class="christofle-texte"><xsl:apply-templates select="tei:body/tei:div/node()"/></div>
-            <!-- 2026-11-24 : pied de notes de hteiml (notes de back/div[@type='notes'], regroupées par folio). -->
+            <!-- Pied de notes de hteiml (notes de back/div[@type='notes'], regroupées par folio). -->
             <xsl:call-template name="footnotes"><xsl:with-param name="cont" select="."/></xsl:call-template>
     </article>
   </xsl:template>
 
 
-  <!-- ================================================================
-       Index des types d'actes — ÉLEC index-des-types-d-actes.html
-       « Accord : 9 (8 janvier) ; 26 (16 janvier) ; … »
-       2026-10-14 : liste repliable (module liste-repliable.xsl) : une ligne par type
-       (« Accord … 23 actes »), dépliée sur ses minutes en colonnes (« 9 — 8 janvier »).
-       ================================================================ -->
+  <!-- ==== Index des types d'actes : liste repliable (module liste-repliable.xsl), une ligne par type (« Accord … 23 actes »),
+       dépliée sur ses minutes en colonnes (« 9 — 8 janvier ») ==== -->
   <xsl:template match="tei:div[@type = 'index-types-actes']">
     <section id="content" class="actTypes">
       <section>
@@ -135,8 +115,8 @@
 
   <!-- ==== 2. BLOCS HTEIML GÉNÉRIQUES : enveloppe dts:wrapper, notes, apparat critique, bibliographie (listBibl) ==== -->
 
-  <!-- 2026-11-24 : repère de folio « f. 78 », « f. 82v » (hteiml écrit « {p. 78} » et « p. 78 ») : dans le texte de la
-       minute, précédé du lien IIIF de l'image quand le TEI en déclare une (a.pb, que dots-vue remplace par sa vignette). -->
+  <!-- Repère de folio « f. 78 », « f. 82v » dans le texte de la minute, précédé du lien IIIF de l'image
+       quand le TEI en déclare une (a.pb, que dots-vue remplace par sa vignette). -->
   <xsl:template match="tei:text[starts-with(@xml:id, 'minute-')]//tei:pb">
     <xsl:if test="starts-with(@facs, 'https://')"><a class="pb" href="{@facs}"/></xsl:if>
     <span class="pb">f. <xsl:value-of select="normalize-space(@n)"/></span>
@@ -150,17 +130,14 @@
     </a>
   </xsl:template>
 
-  <!-- 2026-11-24 : enveloppe DoTS traversée par hteiml (dts:wrapper), qui ajoute le pied de notes d'un fragment sans
-       tei:text (parties de l'introduction). Sauf pour l'index des lieux et personnes : ses 221 notes de relation
-       (« ép. de Perrin Ragys »), déjà dans le tableau, y sortiraient en pied, avec des liens de retour morts. -->
+  <!-- Enveloppe DoTS traversée par hteiml (pied de notes d'un fragment sans tei:text), sauf pour l'index
+       des lieux et personnes, dont les notes de relation sont déjà dans le tableau. -->
   <xsl:template match="*[local-name() = 'wrapper'][tei:div[@type = 'indexes']]" priority="21">
     <xsl:apply-templates/>
   </xsl:template>
 
-  <!-- 2026-11-23 : notes au modèle de hteiml (retour de Philippe), au lieu de la bulle de l'ÉLEC.
-       Le TEI sépare l'appel (<ref type="note" target="#…-n-NN">) et la note (<back>/<div type="notes">) :
-       hteiml ferait pointer l'appel sur lui-même, d'où ce modèle. Lien a.noteref → note du pied
-       (classe « note », même id) : c'est ce que lisent les notes en marge de dots-vue. -->
+  <!-- Notes au modèle de hteiml : l'appel (<ref type="note">) pointe sur la note du <back> (classe « note », même id),
+       que lisent les notes en marge de dots-vue. -->
   <xsl:template match="tei:ref[@type = 'note']">
     <!-- Quelques appels sans @n (minute 99…) : numéro de la note appelée. -->
     <xsl:variable name="n" select="(@n, key('note-par-id', substring-after(@target, '#'))/@n)[1]"/>
@@ -173,9 +150,7 @@
     <img src="../../images/christofle/{substring-after(@url, 'images/')}" alt="{normalize-space(../tei:figDesc)}"/>
   </xsl:template>
 
-  <!-- Ajout marginal : « Dans la marge gauche : a. » ; 2026-10-30 : aussi les ajouts qui n'ont qu'une mention (25 <add n>
-       sans @place, suite d'un ajout en marge : « et au-dessous », « et en-dessous », « Ainsi que ») ; ils sortaient
-       en <ins> souligné et perdaient leur mention. -->
+  <!-- Ajout marginal : « Dans la marge gauche : a. » ; de même pour un <add n> sans @place, qui garde sa mention. -->
   <xsl:template match="tei:add[starts-with(@place, 'margin')] | tei:add[@n][not(@place)]">
     <span class="add">
       <xsl:if test="@n"><span class="editor-note"><xsl:value-of select="@n"/> : </span><xsl:text> </xsl:text></xsl:if>
@@ -246,7 +221,7 @@
             </xsl:for-each>
           </span>
           <xsl:if test="tei:location">
-            <xsl:text> </xsl:text><!-- insécable : une espace seule entre deux balises est supprimée par Vue -->
+            <xsl:text> </xsl:text><!-- Insécable : Vue supprime une espace seule entre deux balises. -->
             <span class="location chr-location"><xsl:apply-templates select="tei:location/*" mode="christofle-index-loc"/></span>
           </xsl:if>
         </xsl:otherwise>
@@ -277,10 +252,7 @@
         <xsl:if test="tei:addName"><xsl:text>, dit </xsl:text><xsl:value-of select="normalize-space(tei:addName)"/></xsl:if>
       </xsl:when>
 
-      <!-- Certaines vedettes de l'index sont encodées uniquement avec <name>
-           (ex. p-0287 = Cordeau). L'ancien template tombait dans le cas
-           "otherwise" et cherchait un <forename> inexistant : la vedette
-           disparaissait alors que son @corresp vers la minute était valide. -->
+      <!-- Vedettes encodées avec le seul <name> (ex. p-0287 = Cordeau) : rendues par leur nom. -->
       <xsl:when test="tei:name">
         <span class="name-entry"><xsl:value-of select="normalize-space(tei:name)"/></span>
       </xsl:when>
@@ -297,17 +269,13 @@
   <!-- placeName avec <term> inline : « Bannier (porte) » -->
   <xsl:template match="tei:term" mode="christofle-index-inline">
     <span class="term"><xsl:value-of select="normalize-space(.)"/></span>
-    <!-- 2026-10-06 : pas de blanc devant « ) » ni devant un blanc de la source :
+    <!-- Pas de blanc devant « ) » ni devant un blanc de la source :
          96 vedettes sortaient « Saint-Euverte (abbaye ) ». -->
     <xsl:variable name="suite" select="string(following-sibling::node()[1])"/>
     <xsl:if test="not(starts-with($suite, ')') or starts-with($suite, ' ') or $suite = '')"><xsl:text> </xsl:text></xsl:if>
   </xsl:template>
 
-  <!-- 2026-09-29 : surnom d'un lieu, « La Sauverie, dit La Roigelerie » comme
-       l'ÉLEC. Le TEI colle <addName> au nom (« La Sauverie<addName>dit … ») :
-       sans ce modèle la vedette sortait « La Sauveriedit La Roigelerie ».
-       2 vedettes : l-0398, l-0207 (« Nerront (clos de) , dit le coin Chabot »,
-       espace avant la virgule compris, tel que sur l'ÉLEC). -->
+  <!-- Surnom d'un lieu : « La Sauverie, dit La Roigelerie » (<addName> collé au nom dans le TEI). -->
   <xsl:template match="tei:addName" mode="christofle-index-inline"><xsl:text>, </xsl:text><span class="addName"><xsl:value-of select="normalize-space(.)"/></span></xsl:template>
 
   <!-- location : departement, canton, settlement… séparés par des virgules -->
@@ -333,11 +301,7 @@
           <!-- Les ancres nues (#p-…/#l-…) sont interceptées par le routeur SPA.
                On repasse donc par la page parent de l'index, qui conserve l'ancre. -->
           <xsl:when test="self::tei:ref and starts-with(normalize-space(@target), '#')">
-            <!-- D34 : idem pour les 157 renvois « voir » internes à l'index
-                 (156 vers une entrée, 1 vers une sous-entrée).
-                 CORRECTIF p-1043 : même cible que les renvois des minutes,
-                 « page de la lettre + ancre » ; sinon ces 157 liens mènent eux
-                 aussi à une page vide. -->
+            <!-- Renvois « voir » internes à l'index : même cible que les renvois des minutes, « page de la lettre + ancre ». -->
             <a class="linkToIndex">
               <xsl:attribute name="href">
                 <xsl:call-template name="christofle-index-href">
@@ -348,12 +312,11 @@
               <xsl:value-of select="normalize-space(.)"/>
             </a>
           </xsl:when>
-          <!-- Deux renvois de la source n'ont volontairement/pas encore de @target :
-               on garde leur libellé mais on ne fabrique plus de href="#". -->
+          <!-- Renvois sans @target : leur libellé, sans lien. -->
           <xsl:when test="self::tei:ref">
             <xsl:value-of select="normalize-space(.)"/>
           </xsl:when>
-          <!-- 2026-10-06 : un blanc seulement entre deux mots ; le texte vide qui suit
+          <!-- Un blanc seulement entre deux mots ; le texte vide qui suit
                le dernier renvoi donnait « (voir Notre-Dame ) ». -->
           <xsl:when test="normalize-space(.) = ''"/>
           <xsl:otherwise><xsl:value-of select="normalize-space(.)"/><xsl:if test="following-sibling::node()[normalize-space()]"><xsl:text> </xsl:text></xsl:if></xsl:otherwise>
@@ -384,10 +347,8 @@
     </xsl:if>
   </xsl:template>
 
-  <!-- 2026-10-29 — ENTRÉE D'INDEX SERVIE SEULE. Les 1 512 entrées (personnes p-, lieux l-, organismes o-) sont des unités
-       citables du sommaire DoTS : ouvertes seules (« ?refId=l-0056 »), elles sortaient en balises rouges de débogage
-       (<person>, <place>, <location>, <district> : hteiml ne les connaît pas hors de l'index). Vedette rendue comme dans
-       le tableau de l'index (chr-cellule-nom), une ligne par entrée, sous-entrées en retrait. -->
+  <!-- Entrée d'index servie seule (?refId=l-0056) : vedette rendue comme dans le tableau de l'index (chr-cellule-nom),
+       une ligne par entrée, sous-entrées en retrait. -->
   <xsl:template match="*[local-name() = 'wrapper']/(tei:person | tei:place | tei:org) | tei:place/tei:place[ancestor::*[local-name() = 'wrapper']]" priority="30">
     <div class="chr-fiche{if (parent::tei:place) then ' chr-sous-entree' else ''}" id="{@xml:id}">
       <p class="noindent"><xsl:call-template name="chr-cellule-nom"/></p>
@@ -406,12 +367,8 @@
     </a>
   </xsl:template>
 
-  <!-- ================================================================
-       Index des lieux et des personnes : tableau filtrable et triable (Nom, Type,
-       Minutes). Barre, en-têtes, filtres et cellules vides : modèles tf-barre, tf-th,
-       tf-filtre du module tableau-filtrable.xsl. Le comportement (tri, filtres, « Effacer »,
-       CSV) est dans christofle.customJs.js.
-       ================================================================ -->
+  <!-- ==== Index des lieux et des personnes : tableau filtrable et triable (Nom, Type, Minutes), modèles tf-* du module
+       tableau-filtrable.xsl ; comportement dans christofle.customJs.js ==== -->
   <!-- href d'un renvoi vers une entrée d'index : identifiant de la cible, et
        division-lettre qui la contient, lue dans le @corresp du renvoi. -->
   <xsl:template name="christofle-index-href">
@@ -420,22 +377,17 @@
     <xsl:text>?refId=</xsl:text>
     <xsl:choose>
       <!-- Entrée connue : page de la lettre + ancre, comme l'ÉLEC. -->
-      <!-- 2026-10-08 : les pages par lettre ne sont plus des unités (lettres retirées du registre :
-           l'index tient sur la seule page r65205, servie entière). L'entrée est visée dans cette page. -->
+      <!-- L'index tient sur la seule page r65205, servie entière : l'entrée est visée dans cette page. -->
       <xsl:when test="$lettre">
         <xsl:text>r65205#</xsl:text>
         <xsl:value-of select="$cible"/>
       </xsl:when>
-      <!-- Renvoi sans @corresp, c'est-à-dire dont la cible n'est dans aucune
-           division-lettre (1 cas dans la source : un « voir » d'apparat qui
-           pointe une minute) : on garde l'ancien comportement plutôt que de
-           fabriquer un lien faux. -->
+      <!-- Renvoi sans @corresp (cible hors de toute division-lettre) : pas de lien fabriqué. -->
       <xsl:otherwise><xsl:value-of select="$cible"/></xsl:otherwise>
     </xsl:choose>
   </xsl:template>
 
-  <!-- 2026-10-07 : le tableau de l'index, sorti du gabarit « indexes » pour servir aussi
-       aux pages par lettre (idx-lettre-A…), à la demande de l'utilisateur. -->
+  <!-- Tableau de l'index, hors du gabarit « indexes » pour servir aussi aux pages par lettre. -->
   <xsl:template name="chr-tableau-index" version="3.0">
     <xsl:param name="fiches"/>
     <xsl:param name="csv-nom" select="'christofle-index'"/>
