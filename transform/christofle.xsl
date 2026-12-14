@@ -178,7 +178,7 @@
   <xsl:template match="tei:div[@type = 'indexes']" priority="9" version="3.0">
     <xsl:variable name="fiches" select=".//tei:div[@type = 'lettre']//(tei:person | tei:place | tei:org)"/>
     <section class="christofle-index christofle-index-unified">
-      <xsl:apply-templates select="tei:head" mode="christofle-index"/>
+      <h1><xsl:value-of select="normalize-space(tei:head)"/></h1>
       <div class="christofle-index-intro">
         <xsl:for-each select="tei:p | tei:div[@type = 'places-index']/tei:p">
           <p><xsl:apply-templates/></p>
