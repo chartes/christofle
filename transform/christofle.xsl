@@ -119,7 +119,7 @@
        quand le TEI en déclare une (a.pb, que dots-vue remplace par sa vignette). -->
   <xsl:template match="tei:text[starts-with(@xml:id, 'minute-')]//tei:pb">
     <xsl:if test="starts-with(@facs, 'https://')"><a class="pb" href="{@facs}"/></xsl:if>
-    <span class="pb">f. <xsl:value-of select="normalize-space(@n)"/></span>
+    <span class="pb"><xsl:attribute name="id"><xsl:call-template name="id"/></xsl:attribute>f. <xsl:value-of select="normalize-space(@n)"/></span>
   </xsl:template>
 
   <!-- Même repère dans le pied de notes de la minute (lien vers le folio). -->
@@ -138,6 +138,12 @@
 
   <!-- Notes au modèle de hteiml : l'appel (<ref type="note">) pointe sur la note du <back> (classe « note », même id),
        que lisent les notes en marge de dots-vue. -->
+  <!-- Renvoi d'une note vers une autre minute (« texte n°14 ») : chaque minute est une page de dots-vue
+       (editByCiteType « Note »), l'ancre #minute-NNN n'existe pas sur la page courante. -->
+  <xsl:template match="tei:ref[not(@type)][matches(@target, '^#minute-\d+$')]" priority="20">
+    <a href="?refId={substring-after(@target, '#')}"><xsl:apply-templates/></a>
+  </xsl:template>
+
   <xsl:template match="tei:ref[@type = 'note']">
     <!-- Quelques appels sans @n (minute 99…) : numéro de la note appelée. -->
     <xsl:variable name="n" select="(@n, key('note-par-id', substring-after(@target, '#'))/@n)[1]"/>
