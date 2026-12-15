@@ -953,7 +953,7 @@
             <div type="summary">
               <p>
                         <persName xml:id="minute-008-p-001" n="Furet, Jean" ref="#p-0383" corresp="#idx-lettre-F">Jean Furet</persName>,
-                     paroissien de <placeName xml:id="minute-008-l-001" n="Orléans" ref="#l-0227" corresp="#idx-lettre-O">Sainte-Catherine d’Orléans</placeName>, loue pour quatre ans et demi une
+                     paroissien de <placeName xml:id="minute-008-l-001" n="Sainte-Catherine (paroisse )" ref="#l-0385" corresp="#idx-lettre-S">Sainte-Catherine d’Orléans</placeName>, loue pour quatre ans et demi une
                      buffeterie appartenant à <persName ref="#p-0607" corresp="#idx-lettre-L" xml:id="minute-008-p-002" n="Luillier, Jean, dit Charlot">Charlot
                         Luillier</persName> et à <persName xml:id="minute-008-p-003" n="Langevine, Babelot" ref="#p-0566" corresp="#idx-lettre-L">Babelot Langevine</persName>, bourgeoise d’<placeName xml:id="minute-008-l-002" n="Orléans" ref="#l-0227" corresp="#idx-lettre-O">Orléans</placeName>, au coût de 8
                      s. p. par an.</p>
@@ -964,7 +964,7 @@
               <p>
                         <pb n="58v" facs="https://api.nakala.fr/iiif/10.34847/nkl.8fedi9nq/9ff84392611925b27186db8e08d39d158dcc5a47/full/max/0/default.jpg"/>
                         <persName ref="#p-0383" corresp="#idx-lettre-F" xml:id="minute-008-p-004" n="Furet, Jean">Jehan
-                        Furet</persName>, parroissien de <placeName xml:id="minute-008-l-003" n="Orléans" ref="#l-0227" corresp="#idx-lettre-O">Sainte Katherine d’Orleans</placeName>, prent a loier, ferme
+                        Furet</persName>, parroissien de <placeName xml:id="minute-008-l-003" n="Sainte-Catherine (paroisse )" ref="#l-0385" corresp="#idx-lettre-S">Sainte Katherine d’Orleans</placeName>, prent a loier, ferme
                      ou pencion du jour d’uy jucques a la Saint Jehan Baptiste prochaine venant, et
                      de ladicte feste Saint Jehan jucques a quatre ans prochains aprés ensuivant de
                         <persName ref="#p-0607" corresp="#idx-lettre-L" xml:id="minute-008-p-005" n="Luillier, Jean, dit Charlot">Charlot
@@ -11367,7 +11367,7 @@
                   </index>
             <div type="summary">
               <p>Frère <persName xml:id="minute-193-p-001" n="Doart, Pierre" ref="#p-0321" corresp="#idx-lettre-D">Pierre
-                     Doart</persName>, prieur de <placeName xml:id="minute-193-l-001" n="Saint-Gervaise-les-Orléans" ref="#l-0314" corresp="#idx-lettre-S">Saint-Gervaise-les-Orléans</placeName>, dépendance de l’abbaye <placeName ref="#l-0293" corresp="#idx-lettre-S" xml:id="minute-193-l-002" n="abbaye">Saint-Benoît-sur-Loire</placeName>,
+                     Doart</persName>, prieur de <placeName xml:id="minute-193-l-001" n="prieuré" ref="#l-0315" corresp="#idx-lettre-S">Saint-Gervaise-les-Orléans</placeName>, dépendance de l’abbaye <placeName ref="#l-0293" corresp="#idx-lettre-S" xml:id="minute-193-l-002" n="abbaye">Saint-Benoît-sur-Loire</placeName>,
                      demande au notaire <persName xml:id="minute-193-p-002" n="Christofle, Pierre" ref="#p-0255" corresp="#idx-lettre-C">Pierre
                         Christofle</persName> de témoigner et de lui fournir procès-verbal des remontrances qu’il a faites à <persName xml:id="minute-193-p-003" n="Moreau, Jean" ref="#p-0721" corresp="#idx-lettre-M">Jean Moreau</persName>, sergent du roi au bailliage de
                         <placeName xml:id="minute-193-l-003" n="Montargis" ref="#l-0198" corresp="#idx-lettre-M">Montargis</placeName>. En
@@ -11387,7 +11387,7 @@
                         <pb n="101v" facs="https://api.nakala.fr/iiif/10.34847/nkl.5cffebs5/c9ad8ec133f84aaf81ef3e04ade996c7c2c69bc5/full/max/0/default.jpg"/>En la presence de <persName xml:id="minute-193-p-004" n="Christofle, Pierre" ref="#p-0255" corresp="#idx-lettre-C">Pierre Christofle</persName>, notaire juré de <placeName xml:id="minute-193-l-008" n="Orléans" ref="#l-0227" corresp="#idx-lettre-O">Chastellet d’Orleans</placeName>,
                      appellé et requis ad ce pour faire passer lettres et instrumens des choses cy
                      aprés dictes et declairees, Religieuse personne frere <persName xml:id="minute-193-p-005" n="Doart, Pierre" ref="#p-0321" corresp="#idx-lettre-D">Pierre Doart</persName>, prieur du
-                     prioré de <placeName xml:id="minute-193-l-009" n="Saint-Gervaise-les-Orléans" ref="#l-0314" corresp="#idx-lettre-S">Saint Gervaise lez
+                     prioré de <placeName xml:id="minute-193-l-009" n="prieuré" ref="#l-0315" corresp="#idx-lettre-S">Saint Gervaise lez
                         Orleans</placeName>, membre et deppendant du monnastere et abbaye de
                         <placeName ref="#l-0293" corresp="#idx-lettre-S" xml:id="minute-193-l-010" n="abbaye">Saint
                         Benoist sur Loire</placeName>, se adressa a <persName xml:id="minute-193-p-006" n="Moreau, Jean" ref="#p-0721" corresp="#idx-lettre-M">Jehan
@@ -31747,7 +31747,7 @@
             </person>
           </listPerson>
           <listPlace>
-            <place xml:id="l-0394" corresp="#minute-087 #minute-253 #minute-295">
+            <place xml:id="l-0394" corresp="#minute-087 #minute-210 #minute-253 #minute-295">
               <placeName>Sandillon</placeName>
               <location>
                         <district type="departement">Loiret</district>
